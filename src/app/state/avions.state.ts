@@ -20,7 +20,7 @@ export const AvionsStore = signalStore(
   withState(initialState),
   withProps(() => ({
     // Le httpResource est porté directement par le store
-    _avionsResource: httpResource<AvionsModel>(() => '/avions.json', {
+    _avionsResource: httpResource<AvionsModel>(() => 'avions.json', {
       defaultValue: [],
     }),
   })),
