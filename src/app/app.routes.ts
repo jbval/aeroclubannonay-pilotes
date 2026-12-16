@@ -12,6 +12,37 @@ export const routes: Routes = [
   },
   {
     path: 'installations',
-    loadComponent: () => import('./installations/installations').then((c) => c.Installations),
+    loadComponent: () =>
+      import('./installations/installations').then((c) => c.Installations),
+  },
+  {
+    path: 'avions',
+
+    children: [
+      {
+        path: '',
+        loadComponent: () => import('./avions/avions').then((c) => c.Avions),
+      },
+      {
+        path: 'avion-details',
+
+        children: [
+          {
+            path: '',
+            loadComponent: () =>
+              import('./avions/avion-details/avion-details').then(
+                (c) => c.AvionDetails,
+              ),
+          },
+          {
+            path: 'vitesses',
+            loadComponent: () =>
+              import('./avions/avion-details/avion-detail-vitesses/avion-detail-vitesses').then(
+                (c) => c.AvionDetailVitesses,
+              ),
+          },
+        ],
+      },
+    ],
   },
 ];

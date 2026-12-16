@@ -1,0 +1,18 @@
+<h2>{{avion()?.nom}}</h2>
+<div class="table-wrapper">
+  <table class="clean-table">
+    <thead>
+      <th>Vitesse</th>
+      <th>Valeur</th>
+    </thead>
+    <tbody>
+      @for (vitesse of avion()?.vitesse | keyvalue; track vitesse.key) {
+      <tr>
+        <td>{{vitesse.key}}</td>
+        <td>{{vitesse.value}}</td>
+      </tr>
+
+      }
+    </tbody>
+  </table>
+</div>

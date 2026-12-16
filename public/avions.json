@@ -1,0 +1,16 @@
+[
+  {
+    "nom": "F-GSBT",
+    "checklists": [
+      {
+        "nom": "Mise en route",
+        "items": []
+      }
+    ],
+    "lme": [],
+    "vitesse": {
+      "vne": 0,
+      "vs0": 0
+    }
+  }
+]

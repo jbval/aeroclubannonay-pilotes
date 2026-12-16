@@ -1,8 +1,101 @@
 /* You can add global styles to this file, and also import other style files */
-html{
+html {
   height: 100%;
   background-color: #f0f8ffc2;
-  body{
+  body {
     height: 100%;
   }
 }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  a {
+    height: 50%;
+    width: 100%;
+    border-radius: 20px;
+    background: #1b4470;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    flex: 1 1 calc(50% - 0.5rem);
+    min-width: max-content;
+    max-width: 100%;
+    font-size: clamp(0.75em, 15cqi, 5em);
+    white-space: nowrap;
+    &:hover {
+      background-color: #000f25;
+    }
+  }
+}
+
+/* Conteneur responsive pour le défilement horizontal sur mobile */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Style global du tableau */
+.clean-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.95rem;
+  background-color: #ffffff;
+}
+
+/* En-tête */
+.clean-table thead {
+  background-color: #1e293b;
+  color: #ffffff;
+}
+
+.clean-table th {
+  padding: 0.85rem 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* Cellules */
+.clean-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+/* Couleur de fond alternée (lignes paires) */
+.clean-table tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+/* Effet au survol d'une ligne */
+.clean-table tbody tr:hover {
+  background-color: #eff6ff;
+  transition: background-color 0.15s ease;
+}
+
+/* Suppression de la bordure sur la dernière ligne */
+.clean-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Ajustement pour petits écrans */
+@media (max-width: 600px) {
+  .clean-table th,
+  .clean-table td {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+

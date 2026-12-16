@@ -3,5 +3,13 @@
         "angular-*": {
             "externalTemplate": true
         }
+    },
+    "json.schemas": [
+    {
+      "fileMatch": [
+        "/public/avions.json",
+      ],
+      "url": "./src/app/models/avion.schema.json"
     }
+  ]
 }

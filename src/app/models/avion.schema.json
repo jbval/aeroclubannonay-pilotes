@@ -1,0 +1,114 @@
+{
+  "$ref": "#/definitions/Avions",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "Avion": {
+      "additionalProperties": false,
+      "properties": {
+        "checklists": {
+          "items": {
+            "$ref": "#/definitions/CheckList"
+          },
+          "type": "array"
+        },
+        "lme": {
+          "items": {
+            "$ref": "#/definitions/lmeItem"
+          },
+          "type": "array"
+        },
+        "nom": {
+          "type": "string"
+        },
+        "vitesse": {
+          "additionalProperties": false,
+          "properties": {
+            "vne": {
+              "type": "number"
+            },
+            "vs0": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "vne",
+            "vs0"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "nom",
+        "lme",
+        "vitesse",
+        "checklists"
+      ],
+      "type": "object"
+    },
+    "Avions": {
+      "items": {
+        "$ref": "#/definitions/Avion"
+      },
+      "type": "array"
+    },
+    "CheckList": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/definitions/CheckListItem"
+          },
+          "type": "array"
+        },
+        "nom": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "nom",
+        "items"
+      ],
+      "type": "object"
+    },
+    "CheckListItem": {
+      "additionalProperties": false,
+      "properties": {
+        "categorie": {
+          "type": "string"
+        },
+        "nom": {
+          "type": "string"
+        },
+        "valeur": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "nom",
+        "valeur",
+        "categorie"
+      ],
+      "type": "object"
+    },
+    "lmeItem": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "number"
+        },
+        "minRequis": {
+          "type": "number"
+        },
+        "nom": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "nom",
+        "count",
+        "minRequis"
+      ],
+      "type": "object"
+    }
+  }
+}

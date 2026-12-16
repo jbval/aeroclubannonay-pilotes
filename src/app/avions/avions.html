@@ -1,0 +1,10 @@
+Avions
+@if(avionsIsLoading()){ Loading!! }@else { @for (avion of avions(); track
+avion.nom) {
+<div class="avion links">
+  <a (click)="selectAvion(avion)"> {{avion.nom}} </a>
+</div>
+} }
+@if(avionsError()){
+  Erreur : {{avionsError()}}
+}
