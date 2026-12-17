@@ -1,5 +1,6 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, signal } from '@angular/core';
 import { RouterOutlet, RouterLinkWithHref } from '@angular/router';
+import { PwaInstallService } from './services/pwa-install.service';
 
 @Component({
     selector: 'app-root',
@@ -10,4 +11,6 @@ import { RouterOutlet, RouterLinkWithHref } from '@angular/router';
 })
 export class AppComponent {
   title = 'aeroclubannonay-pilotes';
+  pwa = inject(PwaInstallService);
+  dismissed = signal(false); // Permet à l'utilisateur de fermer la bannière
 }

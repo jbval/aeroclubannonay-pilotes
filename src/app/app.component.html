@@ -4,5 +4,25 @@
   <h1>Aéroclub d'Annonay et de la Vallée du Rhône</h1></a
   >
 </header>
+<!-- Bannière Android / Chrome / Edge -->
+@if (pwa.canInstall() && !dismissed()) {
+  <div class="pwa-banner">
+    <span>Installer l'application Pilotes sur votre téléphone ?</span>
+    <div class="pwa-actions">
+      <button type="button" (click)="pwa.installApp()">Installer</button>
+      <button type="button" class="close" (click)="dismissed.set(true)">✕</button>
+    </div>
+  </div>
+}
 
+<!-- Bannière spécifique iPhone / iPad (Safari) -->
+@if (pwa.showIosBanner() && !dismissed()) {
+  <div class="pwa-banner">
+    <span>
+      Pour installer l'app sur iPhone : appuyez sur <strong>Partager</strong> puis
+      <strong>« Sur l'écran d'accueil »</strong>.
+    </span>
+    <button type="button" class="close" (click)="dismissed.set(true)">✕</button>
+  </div>
+}
 <router-outlet />
