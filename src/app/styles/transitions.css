@@ -1,0 +1,20 @@
+/* Empêche tout flash blanc en gardant l'ancienne page visible dessous */
+::view-transition-old(root) {
+  animation: none;
+  z-index: 1;
+}
+
+/* La nouvelle page apparaît progressivement par-dessus l'ancienne */
+::view-transition-new(root) {
+  z-index: 2;
+  animation: smooth-fade-in 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes smooth-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
