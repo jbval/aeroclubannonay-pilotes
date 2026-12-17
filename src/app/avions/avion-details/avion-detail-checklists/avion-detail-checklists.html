@@ -1,0 +1,24 @@
+<h2><a class="link" [routerLink]="'../'">Retour</a>{{avion()?.nom}} - Checklist</h2>
+@for (checklist of avion()?.checklists ; track checklist.nom) {
+
+<div class="table-wrapper">
+  <table class="clean-table">
+    <caption>
+      {{checklist.nom}}
+    </caption>
+    <thead>
+      <th>Element</th>
+      <th>Attendu</th>
+    </thead>
+    <tbody>
+      @for (checklistItem of checklist.items; track checklistItem.nom) {
+      <tr>
+        <td>{{checklistItem.nom}}</td>
+        <td>{{checklistItem.valeur}}</td>
+      </tr>
+
+      }
+    </tbody>
+  </table>
+</div>
+}

@@ -1,0 +1,25 @@
+<div class="container" appSwipeNav (swipeLeft)="goToCheckList()" (swipeRight)="goToVitesse()">
+
+  <h2><a class="link" [routerLink]="'../'">Retour</a>{{avion()?.nom}} - LME</h2>
+  <div class="table-wrapper">
+
+    <table class="clean-table">
+      <thead>
+        <th>Element</th>
+        <th>Quantité</th>
+        <th>Quantité requise</th>
+      </thead>
+      <tbody>
+        @for (lme of avion()?.lme ; track lme.nom) {
+        <tr>
+          <td>{{lme.nom}}</td>
+          <td>{{lme.count}}</td>
+          <td>{{lme.minRequis}} </td>
+        </tr>
+
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+

@@ -1,10 +1,10 @@
-Avions
-@if(avionsIsLoading()){ Loading!! }@else { @for (avion of avions(); track
-avion.nom) {
+<h2><a class="link" [routerLink]="'../'">Retour</a>Avions</h2>
+@if(avionsIsLoading()){ Loading!! }@else {
 <div class="avion links">
+  @for (avion of avions(); track avion.nom) {
+
   <a (click)="selectAvion(avion)"> {{avion.nom}} </a>
+
+  }
 </div>
-} }
-@if(avionsError()){
-  Erreur : {{avionsError()}}
-}
+} @if(avionsError()){ Erreur : {{avionsError()}} }

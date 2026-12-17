@@ -41,6 +41,20 @@ export const routes: Routes = [
                 (c) => c.AvionDetailVitesses,
               ),
           },
+          {
+            path: 'lme',
+            loadComponent: () =>
+              import('./avions/avion-details/avion-detail-lme/avion-detail-lme').then(
+                (c) => c.AvionDetailLme,
+              ),
+          },
+          {
+            path: 'checklists',
+            loadComponent: () =>
+              import('./avions/avion-details/avion-detail-checklists/avion-detail-checklists').then(
+                (c) => c.AvionDetailChecklists,
+              ),
+          },
         ],
       },
     ],

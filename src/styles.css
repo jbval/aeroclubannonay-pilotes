@@ -32,7 +32,26 @@ html {
     }
   }
 }
+.link {
+  border-radius: 20px;
+  background: #1b4470;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
 
+  white-space: nowrap;
+  padding: 0.4em;
+  &:hover {
+    background-color: #000f25;
+  }
+}
+h2 {
+  display: flex;
+  align-items: center;
+  gap:1em;
+}
 /* Conteneur responsive pour le défilement horizontal sur mobile */
 .table-wrapper {
   width: 100%;
@@ -50,44 +69,48 @@ html {
   text-align: left;
   font-size: 0.95rem;
   background-color: #ffffff;
-}
+  caption {
+    background: #eeee00;
+    font-size: 1.3em;
+  }
+  /* En-tête */
+  thead {
+    background-color: #1e293b;
+    color: #ffffff;
+  }
 
-/* En-tête */
-.clean-table thead {
-  background-color: #1e293b;
-  color: #ffffff;
-}
+  th {
+    padding: 0.85rem 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
 
-.clean-table th {
-  padding: 0.85rem 1rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-}
+  /* Cellules */
+  td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+  }
+  tbody {
+    /* Couleur de fond alternée (lignes paires) */
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
 
-/* Cellules */
-.clean-table td {
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid #e2e8f0;
-  color: #334155;
-}
+    /* Effet au survol d'une ligne */
+    tr:hover {
+      background-color: #eff6ff;
+      transition: background-color 0.15s ease;
+    }
 
-/* Couleur de fond alternée (lignes paires) */
-.clean-table tbody tr:nth-child(even) {
-  background-color: #f8fafc;
-}
-
-/* Effet au survol d'une ligne */
-.clean-table tbody tr:hover {
-  background-color: #eff6ff;
-  transition: background-color 0.15s ease;
-}
-
-/* Suppression de la bordure sur la dernière ligne */
-.clean-table tbody tr:last-child td {
-  border-bottom: none;
+    /* Suppression de la bordure sur la dernière ligne */
+    tr:last-child td {
+      border-bottom: none;
+    }
+  }
 }
 
 /* Ajustement pour petits écrans */
@@ -98,4 +121,3 @@ html {
     font-size: 0.875rem;
   }
 }
-

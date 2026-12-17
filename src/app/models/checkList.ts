@@ -6,5 +6,5 @@ export interface CheckList {
 export interface CheckListItem {
   nom: string;
   valeur: string;
-  categorie: string;
+  //categorie: string;
 }

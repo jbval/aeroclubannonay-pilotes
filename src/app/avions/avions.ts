@@ -3,11 +3,11 @@ import { Component, inject } from '@angular/core';
 import { Avion, Avions as AvionsModel } from '../models/avion';
 
 import { AvionsStore } from '../state/avions.state';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-avions',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './avions.html',
   styleUrl: './avions.css',
 })

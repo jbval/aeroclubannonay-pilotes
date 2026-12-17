@@ -4,13 +4,139 @@
     "checklists": [
       {
         "nom": "Mise en route",
-        "items": []
+        "items": [
+          {
+
+            "nom": "Visite prévol",
+            "valeur": "Effectué"
+          },
+          {
+
+            "nom": "Doc&horamètre",
+            "valeur": "A bord et controllé"
+          },
+          {
+
+            "nom": "Flammes",
+            "valeur": "A bord"
+          },
+          {
+
+            "nom": "Frein de parc",
+            "valeur": "Serré"
+          },
+          {
+
+            "nom": "Siège",
+            "valeur": "Réglés/verouillés"
+          },
+          {
+
+            "nom": "Robinet essence",
+            "valeur": "Ouvert"
+          },
+          {
+
+            "nom": "Volets",
+            "valeur": "Rentrés"
+          },
+          {
+
+            "nom": "Anti-collision",
+            "valeur": "ON"
+          }
+        ]
       }
     ],
-    "lme": [],
-    "vitesse": {
-      "vne": 0,
-      "vs0": 0
-    }
+    "lme": [
+      {
+        "nom": "Anémomètre",
+        "count": 3,
+        "minRequis": 1
+      }
+    ],
+    "vitesses": [
+      { "label": "Vi Rotation", "vitesse": 100 },
+      { "label": "Vi Montée Normale", "vitesse": 145 },
+      { "label": "Montée Pente Max 1 cran", "vitesse": 130 },
+      { "label": "Montée Pente Max Lisse", "vitesse": 135 },
+      { "label": "Montée VZ Max 1 cran", "vitesse": 140 },
+      { "label": "Montée VZ Max Lisse", "vitesse": 145 },
+      { "label": "Vi croisière", "vitesse": 192 },
+      { "label": "Vi attente", "vitesse": 150 },
+      { "label": "Vi approche (VW Arrière)", "vitesse": 150 },
+      { "label": "Vi finale 1 cran", "vitesse": 130 },
+      { "label": "Vi attero", "vitesse": 120 }
+    ]
+  },
+  {
+    "nom": "F-GSKX",
+    "checklists": [
+      {
+        "nom": "Mise en route",
+        "items": [
+          {
+
+            "nom": "Visite prévol",
+            "valeur": "Effectué"
+          },
+          {
+
+            "nom": "Doc&horamètre",
+            "valeur": "A bord et controllé"
+          },
+          {
+
+            "nom": "Flammes",
+            "valeur": "A bord"
+          },
+          {
+
+            "nom": "Frein de parc",
+            "valeur": "Serré"
+          },
+          {
+
+            "nom": "Siège",
+            "valeur": "Réglés/verouillés"
+          },
+          {
+
+            "nom": "Robinet essence",
+            "valeur": "Ouvert"
+          },
+          {
+
+            "nom": "Volets",
+            "valeur": "Rentrés"
+          },
+          {
+
+            "nom": "Anti-collision",
+            "valeur": "ON"
+          }
+        ]
+      }
+    ],
+    "lme": [
+      {
+        "nom": "Anémomètre",
+        "count": 3,
+        "minRequis": 1
+      }
+    ],
+    "vitesses": [
+      { "label": "Vi Rotation", "vitesse": 100 },
+      { "label": "Vi Montée Normale", "vitesse": 145 },
+      { "label": "Montée Pente Max 1 cran", "vitesse": 130 },
+      { "label": "Montée Pente Max Lisse", "vitesse": 135 },
+      { "label": "Montée VZ Max 1 cran", "vitesse": 140 },
+      { "label": "Montée VZ Max Lisse", "vitesse": 145 },
+      { "label": "Vi croisière", "vitesse": 192 },
+      { "label": "Vi attente", "vitesse": 150 },
+      { "label": "Vi approche (VW Arrière)", "vitesse": 150 },
+      { "label": "Vi finale 1 cran", "vitesse": 130 },
+      { "label": "Vi attero", "vitesse": 120 }
+    ]
   }
 ]

@@ -20,27 +20,17 @@
         "nom": {
           "type": "string"
         },
-        "vitesse": {
-          "additionalProperties": false,
-          "properties": {
-            "vne": {
-              "type": "number"
-            },
-            "vs0": {
-              "type": "number"
-            }
+        "vitesses": {
+          "items": {
+            "$ref": "#/definitions/Vitesse"
           },
-          "required": [
-            "vne",
-            "vs0"
-          ],
-          "type": "object"
+          "type": "array"
         }
       },
       "required": [
         "nom",
         "lme",
-        "vitesse",
+        "vitesses",
         "checklists"
       ],
       "type": "object"
@@ -73,9 +63,6 @@
     "CheckListItem": {
       "additionalProperties": false,
       "properties": {
-        "categorie": {
-          "type": "string"
-        },
         "nom": {
           "type": "string"
         },
@@ -85,8 +72,23 @@
       },
       "required": [
         "nom",
-        "valeur",
-        "categorie"
+        "valeur"
+      ],
+      "type": "object"
+    },
+    "Vitesse": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "vitesse": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "label",
+        "vitesse"
       ],
       "type": "object"
     },

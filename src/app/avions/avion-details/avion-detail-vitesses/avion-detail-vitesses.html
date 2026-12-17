@@ -1,4 +1,4 @@
-<h2>{{avion()?.nom}}</h2>
+<h2><a class="link" [routerLink]="'../'">Retour</a>{{avion()?.nom}} - Checklists</h2>
 <div class="table-wrapper">
   <table class="clean-table">
     <thead>
@@ -6,10 +6,10 @@
       <th>Valeur</th>
     </thead>
     <tbody>
-      @for (vitesse of avion()?.vitesse | keyvalue; track vitesse.key) {
+      @for (vitesse of avion()?.vitesses ; track vitesse.label) {
       <tr>
-        <td>{{vitesse.key}}</td>
-        <td>{{vitesse.value}}</td>
+        <td>{{vitesse.label}}</td>
+        <td>{{vitesse.vitesse}} km/h</td>
       </tr>
 
       }

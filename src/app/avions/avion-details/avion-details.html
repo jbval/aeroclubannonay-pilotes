@@ -1,7 +1,7 @@
-<h2>{{currentAvion()?.nom}}</h2>
+<h2><a class="link" [routerLink]="'../'">Retour</a>{{currentAvion()?.nom}}</h2>
 
 <div class="links">
-  <a [routerLink]="'./LME'">LME</a>
+  <a [routerLink]="'./lme'">LME</a>
   <a [routerLink]="'./vitesses'">Vitesses</a>
-  <a [routerLink]="'./CheckList'">Checklist</a>
+  <a [routerLink]="'./checklists'">Checklist</a>
 </div>
