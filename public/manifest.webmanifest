@@ -1,6 +1,6 @@
 {
-  "name": "aeroclubannonay-pilotes",
-  "short_name": "aeroclubannonay-pilotes",
+  "name": "Aeroclub d'Annonay-pilotes",
+  "short_name": "Aeroclub d'Annonay-pilotes",
   "display": "standalone",
   "start_url": "/app-pilotes/",
   "scope": "/app-pilotes/",
