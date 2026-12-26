@@ -4,7 +4,10 @@ import { Vitesse } from "./vitesse";
 export type Avions = Avion[];
 export interface Avion{
   nom: string;
-  lme: LMEItem[];
+  lme: {
+    items:LMEItem[];
+    pdfName:string;
+  };
   vitesses: Vitesse[]
   checklists: CheckList[];
 }

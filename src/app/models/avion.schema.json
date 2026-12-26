@@ -12,10 +12,23 @@
           "type": "array"
         },
         "lme": {
-          "items": {
-            "$ref": "#/definitions/lmeItem"
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/definitions/lmeItem"
+              },
+              "type": "array"
+            },
+            "pdfName": {
+              "type": "string"
+            }
           },
-          "type": "array"
+          "required": [
+            "items",
+            "pdfName"
+          ],
+          "type": "object"
         },
         "nom": {
           "type": "string"

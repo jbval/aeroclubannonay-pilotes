@@ -6,55 +6,50 @@
         "nom": "Mise en route",
         "items": [
           {
-
             "nom": "Visite prévol",
             "valeur": "Effectué"
           },
           {
-
             "nom": "Doc&horamètre",
             "valeur": "A bord et controllé"
           },
           {
-
             "nom": "Flammes",
             "valeur": "A bord"
           },
           {
-
             "nom": "Frein de parc",
             "valeur": "Serré"
           },
           {
-
             "nom": "Siège",
             "valeur": "Réglés/verouillés"
           },
           {
-
             "nom": "Robinet essence",
             "valeur": "Ouvert"
           },
           {
-
             "nom": "Volets",
             "valeur": "Rentrés"
           },
           {
-
             "nom": "Anti-collision",
             "valeur": "ON"
           }
         ]
       }
     ],
-    "lme": [
-      {
-        "nom": "Anémomètre",
-        "count": 3,
-        "minRequis": 1
-      }
-    ],
+    "lme": {
+      "pdfName": "FGSBT.LME.pdf",
+      "items": [
+        {
+          "nom": "Anémomètre",
+          "count": 3,
+          "minRequis": 1
+        }
+      ]
+    },
     "vitesses": [
       { "label": "Vi Rotation", "vitesse": 100 },
       { "label": "Vi Montée Normale", "vitesse": 145 },
@@ -76,55 +71,85 @@
         "nom": "Mise en route",
         "items": [
           {
-
             "nom": "Visite prévol",
             "valeur": "Effectué"
           },
           {
-
             "nom": "Doc&horamètre",
             "valeur": "A bord et controllé"
           },
           {
-
             "nom": "Flammes",
             "valeur": "A bord"
           },
           {
-
             "nom": "Frein de parc",
             "valeur": "Serré"
           },
           {
-
             "nom": "Siège",
             "valeur": "Réglés/verouillés"
           },
           {
-
             "nom": "Robinet essence",
             "valeur": "Ouvert"
           },
           {
-
             "nom": "Volets",
             "valeur": "Rentrés"
           },
           {
-
             "nom": "Anti-collision",
             "valeur": "ON"
           }
         ]
       }
     ],
-    "lme": [
-      {
-        "nom": "Anémomètre",
-        "count": 3,
-        "minRequis": 1
-      }
-    ],
+    "lme": {
+      "pdfName": "FGSBT.LME.pdf",
+      "items": [
+        {
+          "nom": "Anémomètre",
+          "count": 3,
+          "minRequis": 1
+        },
+        {
+          "nom": "Horizon Artificiel électronique AV30",
+          "count": 1,
+          "minRequis": 0
+        },
+        {
+          "nom": "Altimètre",
+          "count": 3,
+          "minRequis": 1
+        },
+        {
+          "nom": "Indicateur de virage",
+          "count": 1,
+          "minRequis": 0
+        },
+        {
+          "nom": "Indicateur de dérapage (bille)",
+          "count": 3,
+          "minRequis": 1
+        },
+        {
+          "nom": "Conservateur de cap électronique AV30",
+          "count": 2,
+          "minRequis": 0
+        },
+        {
+          "nom": "Variomètre",
+          "count": 1,
+          "minRequis": 0
+        },
+        {
+          "nom": "Compas magnétique",
+          "count": 1,
+          "minRequis": 1
+        }
+      ]
+    },
     "vitesses": [
       { "label": "Vi Rotation", "vitesse": 100 },
       { "label": "Vi Montée Normale", "vitesse": 145 },
