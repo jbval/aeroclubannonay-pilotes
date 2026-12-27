@@ -21,16 +21,16 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withViewTransitions()),
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),
-      registrationStrategy: 'registerWhenStable:30000',
+      registrationStrategy: 'registerImmediately',
     }),
     provideHttpClient(),
     provideStore({
       router: routerReducer,
     }),
     provideRouterStore(),
-     provideAppInitializer(() => {
+    provideAppInitializer(() => {
       inject(PwaUpdateService);
       inject(PwaInstallService);
-    })
+    }),
   ],
 };

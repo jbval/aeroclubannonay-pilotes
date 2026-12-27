@@ -28,7 +28,9 @@ export class PwaUpdateService {
   private readonly isReloading = signal(false);
 
   constructor() {
-    if (!this.swUpdate.isEnabled) return;
+    if (!this.swUpdate.isEnabled) {
+      return;
+    }
 
     // 1. Gestion des mises à jour prêtes
     this.swUpdate.versionUpdates

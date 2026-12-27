@@ -95,7 +95,6 @@ export const AvionsStore = signalStore(
   })),
   withComputed((store) => ({
     selectedAvion: computed(() => {
-      console.log('cl', store.avionsFilled());
       if (!store.avionsFilled()?.length || !store.selectedAvionId()) {
         return null;
       }
@@ -107,7 +106,6 @@ export const AvionsStore = signalStore(
   withMethods((store) => ({
     selectAvionId: rxMethod<string | undefined>(
       pipe(
-        tap(console.log),
         switchMap((avionId) => {
           if (!avionId) {
             return [];
