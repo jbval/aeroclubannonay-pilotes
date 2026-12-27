@@ -1,4 +1,4 @@
-import { computed, effect, inject } from '@angular/core';
+import { computed, inject } from '@angular/core';
 import { httpResource } from '@angular/common/http';
 import {
   signalStore,
@@ -14,7 +14,7 @@ import { Avion, Avions as AvionsModel } from '../models/avion';
 import { AvionModel } from '../models/models';
 import { getRouterSelectors } from '@ngrx/router-store';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { pipe, switchMap, tap } from 'rxjs';
+import { pipe, switchMap } from 'rxjs';
 
 const { selectRouteParam } = getRouterSelectors();
 const initialState = {
