@@ -18,8 +18,6 @@ import { pipe, switchMap, tap } from 'rxjs';
 
 const { selectRouteParam } = getRouterSelectors();
 const initialState = {
-  //avions: [] as Avion[],
-  // selectedAvion: null as Avion | null,
   selectedAvionId: null as string | null,
 };
 export const AvionsStore = signalStore(
@@ -98,7 +96,7 @@ export const AvionsStore = signalStore(
   withComputed((store) => ({
     selectedAvion: computed(() => {
       console.log('cl', store.avionsFilled());
-      if (!store.avionsFilled()?.length || !store.selectedAvionId) {
+      if (!store.avionsFilled()?.length || !store.selectedAvionId()) {
         return null;
       }
       return store
@@ -107,9 +105,6 @@ export const AvionsStore = signalStore(
     }),
   })),
   withMethods((store) => ({
-    // selectAvion(avion: Avion) {
-    //   patchState(store, { selectedAvion: avion });
-    // },
     selectAvionId: rxMethod<string | undefined>(
       pipe(
         tap(console.log),
@@ -117,9 +112,6 @@ export const AvionsStore = signalStore(
           if (!avionId) {
             return [];
           }
-          // console.log(store.avions());
-          // const selectedAvion = store.avions().find((a) => a.nom === avionId);
-          // console.log(selectedAvion);
           patchState(store, {
             selectedAvionId: avionId,
           });
@@ -129,18 +121,9 @@ export const AvionsStore = signalStore(
     ),
     reload() {
       store._avionsResource.reload();
+      store._modelsResource.reload();
     },
   })),
-  // withHooks({
-  //   onInit(store) {
-  //     // Si tu as besoin d'un effect pour réagir au chargement (logs, sélection par défaut, etc.)
-  //     effect(() => {
-  //       const list = store._avionsResource.value();
-
-  //       patchState(store, { avions: list });
-  //     });
-  //   },
-  // }),
   withHooks((store, ngrxStore = inject(Store)) => ({
     onInit() {
       store.selectAvionId(ngrxStore.select(selectRouteParam('avionId')));

@@ -2,6 +2,8 @@ import {
   ApplicationConfig,
   provideZoneChangeDetection,
   isDevMode,
+  provideAppInitializer,
+  inject,
 } from '@angular/core';
 import { provideRouter, withViewTransitions } from '@angular/router';
 
@@ -10,6 +12,8 @@ import { provideServiceWorker } from '@angular/service-worker';
 import { provideHttpClient } from '@angular/common/http';
 import { provideRouterStore, routerReducer } from '@ngrx/router-store';
 import { provideStore } from '@ngrx/store';
+import { PwaUpdateService } from './services/pwa-update.service';
+import { PwaInstallService } from './services/pwa-install.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -24,5 +28,9 @@ export const appConfig: ApplicationConfig = {
       router: routerReducer,
     }),
     provideRouterStore(),
+     provideAppInitializer(() => {
+      inject(PwaUpdateService);
+      inject(PwaInstallService);
+    })
   ],
 };

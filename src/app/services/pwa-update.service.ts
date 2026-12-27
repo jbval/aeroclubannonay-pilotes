@@ -42,7 +42,17 @@ export class PwaUpdateService {
   }
 
   private async activateAndReload() {
+    if ('serviceWorker' in navigator) {
+      // On recharge UNIQUEMENT quand le nouveau SW a pris le contrôle effectif de la page
+      navigator.serviceWorker.addEventListener(
+        'controllerchange',
+        () => {
+          window.location.reload();
+        },
+        { once: true },
+      );
+    }
+
     await this.swUpdate.activateUpdate();
-    document.location.reload();
   }
 }
