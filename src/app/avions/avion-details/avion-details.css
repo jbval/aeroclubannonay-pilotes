@@ -1,3 +1,4 @@
+@import '../../styles/colors.css';
 :host {
   display: block;
 }
@@ -10,14 +11,14 @@
   }
   a {
     text-decoration: none;
-    background-color: #1b4470;
-    color: #fff;
+    background-color: var(--primary-background-color);
+    color: var(--primary-color);
     text-align: center;
     padding: 1em;
     border: 1px solid;
     font-size: 2em;
     &.is-active {
-      background-color: #1e293b;
+      background-color: var(--primary-hover-background-color);
     }
   }
 }

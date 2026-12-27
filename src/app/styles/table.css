@@ -1,3 +1,4 @@
+@import './colors.css';
 /* Conteneur responsive pour le défilement horizontal sur mobile */
 .table-wrapper {
   width: 100%;
@@ -14,19 +15,17 @@
   border-collapse: collapse;
   text-align: left;
   font-size: 0.95rem;
-  background-color: #ffffff;
+  background-color: var(--primary-color);
   caption {
-    /* background: #eeee00;
-    font-size: 1.3em; */
-        background: #1b4470;
-    color: #fff;
+    background: var(--primary-background-color);
+    color: var(--primary-color);
     font-size: 1.3em;
     border-bottom: 2px solid yellow;
   }
   /* En-tête */
   thead {
-    background-color: #1e293b;
-    color: #ffffff;
+    background-color: var(--primary-hover-background-color);
+    color: var(--primary-color);
   }
 
   th {
