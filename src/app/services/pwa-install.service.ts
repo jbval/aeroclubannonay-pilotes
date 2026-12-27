@@ -1,14 +1,30 @@
 import { Injectable, signal, computed } from '@angular/core';
 
+export interface BeforeInstallPromptEvent extends Event {
+  readonly platforms: string[];
+  readonly userChoice: Promise<{
+    outcome: 'accepted' | 'dismissed';
+    platform: string;
+  }>;
+  prompt(): Promise<void>;
+}
+
+// Extension optionnelle pour la propriété spécifique à Safari iOS
+interface NavigatorStandalone extends Navigator {
+  standalone?: boolean;
+}
+
 @Injectable({ providedIn: 'root' })
 export class PwaInstallService {
   // Stocke l'événement d'installation natif (Android / Chrome / Edge)
-  private deferredPrompt = signal<any>(null);
+  private readonly deferredPrompt = signal<BeforeInstallPromptEvent | null>(
+    null,
+  );
 
   // Détecte si l'app est déjà installée en mode standalone
   isInstalled = signal(
     window.matchMedia('(display-mode: standalone)').matches ||
-    (window.navigator as any).standalone === true
+      (window.navigator as NavigatorStandalone).standalone === true,
   );
 
   // Détecte iOS (iPhone / iPad)
@@ -25,7 +41,7 @@ export class PwaInstallService {
       // Empêche la mini-infobulle par défaut du navigateur
       event.preventDefault();
       // Sauvegarde l'événement pour le déclencher au clic sur notre bouton
-      this.deferredPrompt.set(event);
+      this.deferredPrompt.set(event as BeforeInstallPromptEvent);
     });
 
     window.addEventListener('appinstalled', () => {
@@ -36,10 +52,12 @@ export class PwaInstallService {
 
   async installApp() {
     const promptEvent = this.deferredPrompt();
-    if (!promptEvent) return;
+    if (!promptEvent) {
+      return;
+    }
 
     // Affiche la fenêtre native d'installation du téléphone
-    promptEvent.prompt();
+    await promptEvent.prompt();
     const { outcome } = await promptEvent.userChoice;
 
     if (outcome === 'accepted') {

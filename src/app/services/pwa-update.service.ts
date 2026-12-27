@@ -1,58 +1,105 @@
-import { Injectable, inject, ApplicationRef, signal } from '@angular/core';
+import {
+  Injectable,
+  inject,
+  ApplicationRef,
+  signal,
+  DestroyRef,
+} from '@angular/core';
 import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
-import { filter, first, switchMap, interval, concat } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  filter,
+  first,
+  switchMap,
+  interval,
+  concat,
+  fromEvent,
+  merge,
+  tap,
+} from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class PwaUpdateService {
-  private swUpdate = inject(SwUpdate);
-  private appRef = inject(ApplicationRef);
+  private readonly swUpdate = inject(SwUpdate);
+  private readonly appRef = inject(ApplicationRef);
+  private readonly destroyRef = inject(DestroyRef);
 
-  // Optionnel : permet d'afficher un bandeau "Mise à jour..." avant le rechargement
   updateAvailable = signal(false);
+  private readonly isReloading = signal(false);
 
   constructor() {
     if (!this.swUpdate.isEnabled) return;
 
-    // 1. Écoute l'arrivée d'une nouvelle version prête à être activée
+    // 1. Gestion des mises à jour prêtes
     this.swUpdate.versionUpdates
       .pipe(
         filter((evt): evt is VersionReadyEvent => evt.type === 'VERSION_READY'),
+        tap(() => {
+          this.updateAvailable.set(true);
+          this.activateAndReload();
+        }),
+        takeUntilDestroyed(this.destroyRef),
       )
-      .subscribe(() => {
-        this.updateAvailable.set(true);
-        this.activateAndReload();
-      });
+      .subscribe();
 
-    // 2. Vérifie les mises à jour une fois l'app stabilisée, puis toutes les 6 heures
+    // 2. Sécurité : récupération en cas d'état corrompu du Service Worker
+    this.swUpdate.unrecoverable
+      .pipe(
+        tap(() => {
+          this.forceReload();
+        }),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe();
+
+    // 3. Déclencheurs intelligents de vérification
     const appIsStable$ = this.appRef.isStable.pipe(
       first((isStable) => isStable),
     );
     const everySixHours$ = interval(6 * 60 * 60 * 1000);
 
-    concat(appIsStable$, everySixHours$)
-      .pipe(switchMap(() => this.swUpdate.checkForUpdate()))
-      .subscribe();
+    // Vérifie au retour sur l'onglet/app mobile OU au retour de la connexion internet
+    const onAppFocus$ = fromEvent(document, 'visibilitychange').pipe(
+      filter(() => document.visibilityState === 'visible'),
+    );
+    const onNetworkOnline$ = fromEvent(window, 'online');
 
-    // 3. Vérifie aussi dès que l'utilisateur rouvre l'application sur son téléphone
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        this.swUpdate.checkForUpdate();
-      }
-    });
+    merge(concat(appIsStable$, everySixHours$), onAppFocus$, onNetworkOnline$)
+      .pipe(
+        // Évite le crash silencieux si checkForUpdate() échoue (ex: mode avion)
+        switchMap(() => this.swUpdate.checkForUpdate().catch(() => false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe();
   }
 
   private async activateAndReload() {
+    if (this.isReloading()) {
+      return;
+    }
+    this.isReloading.set(true);
+
     if ('serviceWorker' in navigator) {
-      // On recharge UNIQUEMENT quand le nouveau SW a pris le contrôle effectif de la page
+      // Attend que le nouveau SW contrôle réellement la page avant de recharger
       navigator.serviceWorker.addEventListener(
         'controllerchange',
         () => {
-          window.location.reload();
+          this.forceReload();
         },
         { once: true },
       );
     }
 
-    await this.swUpdate.activateUpdate();
+    try {
+      await this.swUpdate.activateUpdate();
+      // Sécurité (fallback) : si controllerchange ne se déclenche pas sous 1.5s, on recharge quand même
+      setTimeout(() => this.forceReload(), 1500);
+    } catch {
+      this.forceReload();
+    }
+  }
+
+  private forceReload() {
+    window.location.reload();
   }
 }
