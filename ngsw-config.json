@@ -12,6 +12,7 @@
           "index.html",
           "manifest.webmanifest",
           "/avions.json",
+          "/models.json",
           "*.css",
           "*.js"
         ]

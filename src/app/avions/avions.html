@@ -1,6 +1,6 @@
 @if(avionsIsLoading()){ Loading!! }@else {
 <div class="avion links">
-  <a [routerLink]="'../'">⌂ Accueil</a>
+  <a [routerLink]="'../'"><app-icon [name]="'home'"></app-icon> Accueil</a>
   @for (avion of avions(); track avion.nom) {
 
   <a (click)="selectAvion(avion)"> {{avion.nom}} </a>

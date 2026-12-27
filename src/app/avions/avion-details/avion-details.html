@@ -1,10 +1,10 @@
 
 <div class="menu">
-  <a [routerLink]="'/'">⌂ Accueil </a>
-  <a [routerLink]="'/avions'">✈ Avions</a>
-  <a [routerLink]="'./vitesses'" [routerLinkActive]="'is-active'"> ⏱ Vitesses</a>
-  <a [routerLink]="'./lme'" [routerLinkActive]="'is-active'">🔎 LME</a>
-  <a [routerLink]="'./checklists'" [routerLinkActive]="'is-active'">🗹 Checklist</a>
+  <a [routerLink]="'/'"><app-icon [name]="'home'"></app-icon>Accueil </a>
+  <a [routerLink]="'/avions'"><app-icon [name]="'plane'"></app-icon> Avions</a>
+  <a [routerLink]="'./vitesses'" [routerLinkActive]="'is-active'"> <app-icon [name]="'speedometer'"></app-icon> Vitesses</a>
+  <a [routerLink]="'./lme'" [routerLinkActive]="'is-active'"><app-icon [name]="'search'"></app-icon> LME</a>
+  <a [routerLink]="'./checklists'" [routerLinkActive]="'is-active'"><app-icon [name]="'checklist'"></app-icon> Checklist</a>
 </div>
 <h2>{{currentAvion()?.nom}}</h2>
 <router-outlet></router-outlet>

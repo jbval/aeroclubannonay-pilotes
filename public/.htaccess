@@ -1,13 +1,20 @@
+# Réactiver l'ajout automatique du "/" uniquement pour ce sous-dossier
+DirectorySlash On
+DirectoryIndex index.html
+Options -Indexes -MultiViews
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /app-pilotes/
-  RewriteRule ^index\.html$ - [L]
+
+  # Ne rien faire si la requête demande déjà index.html et stopper tout traitement ([END])
+  RewriteRule ^index\.html$ - [END]
+
+  # Si le fichier physique n'existe pas, renvoyer vers index.html et stopper ([END])
   RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /app-pilotes/index.html [L]
+  RewriteRule ^ index.html [END]
 </IfModule>
 
-# Éviter qu'Apache ou le navigateur ne mette en cache le manifeste du Service Worker
 <FilesMatch "(index\.html|ngsw\.json|manifest\.webmanifest)$">
   Header set Cache-Control "no-cache, no-store, must-revalidate"
 </FilesMatch>

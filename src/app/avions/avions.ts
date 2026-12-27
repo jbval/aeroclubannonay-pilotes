@@ -1,13 +1,13 @@
-import { HttpClient, httpResource } from '@angular/common/http';
 import { Component, inject } from '@angular/core';
-import { Avion, Avions as AvionsModel } from '../models/avion';
+import { Avion } from '../models/avion';
 
 import { AvionsStore } from '../state/avions.state';
 import { Router, RouterLink } from '@angular/router';
+import { IconComponent } from '../app-icon/app-icon';
 
 @Component({
   selector: 'app-avions',
-  imports: [RouterLink],
+  imports: [RouterLink, IconComponent],
   templateUrl: './avions.html',
   styleUrl: './avions.css',
 })
@@ -18,16 +18,8 @@ export class Avions {
   avions = this.store.avionsFilled;
   avionsIsLoading = this.store.avionsIsLoading;
   avionsError = this.store.avionsError;
-  // avions = httpResource<AvionsModel>(
-  //   () => ({
-  //     url: '/avions.json'
-  //   }),
-  //   {
-  //     defaultValue: [] as AvionsModel,
-  //   },
-  // );
+
   selectAvion(avion: Avion) {
-    //this.store.selectAvion(avion);
-    this.router.navigate(['/avions','avion-details',avion.nom]);
+    this.router.navigate(['/avions', 'avion-details', avion.nom]);
   }
 }
