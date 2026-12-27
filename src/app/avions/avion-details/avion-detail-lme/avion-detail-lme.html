@@ -1,7 +1,5 @@
 <div class="container" appSwipeNav (swipeLeft)="goToCheckList()" (swipeRight)="goToVitesse()">
 
-  <h2><a class="link" [routerLink]="'../'">Retour</a>{{avion()?.nom}} - LME</h2>
-
   <div class="table-wrapper">
 
     <table class="clean-table">
@@ -23,7 +21,7 @@
     </table>
     @if(avion()?.lme.pdfName){
 
-      <h3><a href="/pdf/{{avion()?.lme.pdfName}}">Télécharger au format Pdf</a></h3>
+      <h3><img class="icon" src="/icons/pdf.svg"/> <a href="/pdf/{{avion()?.lme.pdfName}}">Télécharger au format Pdf</a></h3>
     }
   </div>
 </div>

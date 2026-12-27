@@ -1,7 +1,10 @@
-<h2><a class="link" [routerLink]="'../'">Retour</a>{{currentAvion()?.nom}}</h2>
 
-<div class="links">
-  <a [routerLink]="'./lme'">LME</a>
-  <a [routerLink]="'./vitesses'">Vitesses</a>
-  <a [routerLink]="'./checklists'">Checklist</a>
+<div class="menu">
+  <a [routerLink]="'/'">⌂ Accueil </a>
+  <a [routerLink]="'/avions'">✈ Avions</a>
+  <a [routerLink]="'./vitesses'" [routerLinkActive]="'is-active'"> ⏱ Vitesses</a>
+  <a [routerLink]="'./lme'" [routerLinkActive]="'is-active'">🔎 LME</a>
+  <a [routerLink]="'./checklists'" [routerLinkActive]="'is-active'">🗹 Checklist</a>
 </div>
+<h2>{{currentAvion()?.nom}}</h2>
+<router-outlet></router-outlet>

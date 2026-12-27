@@ -6,10 +6,25 @@
       "additionalProperties": false,
       "properties": {
         "checklists": {
-          "items": {
-            "$ref": "#/definitions/CheckList"
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/definitions/CheckList"
+              },
+              "type": "array"
+            },
+            "modelRef": {
+              "type": "string"
+            },
+            "pdfName": {
+              "type": "string"
+            }
           },
-          "type": "array"
+          "required": [
+            "modelRef"
+          ],
+          "type": "object"
         },
         "lme": {
           "additionalProperties": false,
@@ -20,13 +35,15 @@
               },
               "type": "array"
             },
+            "modelRef": {
+              "type": "string"
+            },
             "pdfName": {
               "type": "string"
             }
           },
           "required": [
-            "items",
-            "pdfName"
+            "modelRef"
           ],
           "type": "object"
         },
@@ -34,10 +51,22 @@
           "type": "string"
         },
         "vitesses": {
-          "items": {
-            "$ref": "#/definitions/Vitesse"
+          "additionalProperties": false,
+          "properties": {
+            "modelRef": {
+              "type": "string"
+            },
+            "vitesses": {
+              "items": {
+                "$ref": "#/definitions/Vitesse"
+              },
+              "type": "array"
+            }
           },
-          "type": "array"
+          "required": [
+            "modelRef"
+          ],
+          "type": "object"
         }
       },
       "required": [

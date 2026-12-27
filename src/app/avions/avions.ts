@@ -15,7 +15,7 @@ export class Avions {
   store = inject(AvionsStore);
   router = inject(Router);
 
-  avions = this.store.avions;
+  avions = this.store.avionsFilled;
   avionsIsLoading = this.store.avionsIsLoading;
   avionsError = this.store.avionsError;
   // avions = httpResource<AvionsModel>(
@@ -27,7 +27,7 @@ export class Avions {
   //   },
   // );
   selectAvion(avion: Avion) {
-    this.store.selectAvion(avion);
-    this.router.navigate(['/avions/avion-details']);
+    //this.store.selectAvion(avion);
+    this.router.navigate(['/avions','avion-details',avion.nom]);
   }
 }

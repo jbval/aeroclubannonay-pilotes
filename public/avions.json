@@ -1,167 +1,26 @@
 [
   {
     "nom": "F-GSBT",
-    "checklists": [
-      {
-        "nom": "Mise en route",
-        "items": [
-          {
-            "nom": "Visite prévol",
-            "valeur": "Effectué"
-          },
-          {
-            "nom": "Doc&horamètre",
-            "valeur": "A bord et controllé"
-          },
-          {
-            "nom": "Flammes",
-            "valeur": "A bord"
-          },
-          {
-            "nom": "Frein de parc",
-            "valeur": "Serré"
-          },
-          {
-            "nom": "Siège",
-            "valeur": "Réglés/verouillés"
-          },
-          {
-            "nom": "Robinet essence",
-            "valeur": "Ouvert"
-          },
-          {
-            "nom": "Volets",
-            "valeur": "Rentrés"
-          },
-          {
-            "nom": "Anti-collision",
-            "valeur": "ON"
-          }
-        ]
-      }
-    ],
-    "lme": {
-      "pdfName": "FGSBT.LME.pdf",
-      "items": [
-        {
-          "nom": "Anémomètre",
-          "count": 3,
-          "minRequis": 1
-        }
-      ]
+    "checklists": {
+      "modelRef": "DR400-120.AV30"
     },
-    "vitesses": [
-      { "label": "Vi Rotation", "vitesse": 100 },
-      { "label": "Vi Montée Normale", "vitesse": 145 },
-      { "label": "Montée Pente Max 1 cran", "vitesse": 130 },
-      { "label": "Montée Pente Max Lisse", "vitesse": 135 },
-      { "label": "Montée VZ Max 1 cran", "vitesse": 140 },
-      { "label": "Montée VZ Max Lisse", "vitesse": 145 },
-      { "label": "Vi croisière", "vitesse": 192 },
-      { "label": "Vi attente", "vitesse": 150 },
-      { "label": "Vi approche (VW Arrière)", "vitesse": 150 },
-      { "label": "Vi finale 1 cran", "vitesse": 130 },
-      { "label": "Vi attero", "vitesse": 120 }
-    ]
+    "lme": {
+      "modelRef": "DR400-120-AV30"
+    },
+    "vitesses": {
+      "modelRef": "DR400-120"
+    }
   },
   {
     "nom": "F-GSKX",
-    "checklists": [
-      {
-        "nom": "Mise en route",
-        "items": [
-          {
-            "nom": "Visite prévol",
-            "valeur": "Effectué"
-          },
-          {
-            "nom": "Doc&horamètre",
-            "valeur": "A bord et controllé"
-          },
-          {
-            "nom": "Flammes",
-            "valeur": "A bord"
-          },
-          {
-            "nom": "Frein de parc",
-            "valeur": "Serré"
-          },
-          {
-            "nom": "Siège",
-            "valeur": "Réglés/verouillés"
-          },
-          {
-            "nom": "Robinet essence",
-            "valeur": "Ouvert"
-          },
-          {
-            "nom": "Volets",
-            "valeur": "Rentrés"
-          },
-          {
-            "nom": "Anti-collision",
-            "valeur": "ON"
-          }
-        ]
-      }
-    ],
-    "lme": {
-      "pdfName": "FGSBT.LME.pdf",
-      "items": [
-        {
-          "nom": "Anémomètre",
-          "count": 3,
-          "minRequis": 1
-        },
-        {
-          "nom": "Horizon Artificiel électronique AV30",
-          "count": 1,
-          "minRequis": 0
-        },
-        {
-          "nom": "Altimètre",
-          "count": 3,
-          "minRequis": 1
-        },
-        {
-          "nom": "Indicateur de virage",
-          "count": 1,
-          "minRequis": 0
-        },
-        {
-          "nom": "Indicateur de dérapage (bille)",
-          "count": 3,
-          "minRequis": 1
-        },
-        {
-          "nom": "Conservateur de cap électronique AV30",
-          "count": 2,
-          "minRequis": 0
-        },
-        {
-          "nom": "Variomètre",
-          "count": 1,
-          "minRequis": 0
-        },
-        {
-          "nom": "Compas magnétique",
-          "count": 1,
-          "minRequis": 1
-        }
-      ]
+    "checklists": {
+      "modelRef": "DR400-120.AV30"
     },
-    "vitesses": [
-      { "label": "Vi Rotation", "vitesse": 100 },
-      { "label": "Vi Montée Normale", "vitesse": 145 },
-      { "label": "Montée Pente Max 1 cran", "vitesse": 130 },
-      { "label": "Montée Pente Max Lisse", "vitesse": 135 },
-      { "label": "Montée VZ Max 1 cran", "vitesse": 140 },
-      { "label": "Montée VZ Max Lisse", "vitesse": 145 },
-      { "label": "Vi croisière", "vitesse": 192 },
-      { "label": "Vi attente", "vitesse": 150 },
-      { "label": "Vi approche (VW Arrière)", "vitesse": 150 },
-      { "label": "Vi finale 1 cran", "vitesse": 130 },
-      { "label": "Vi attero", "vitesse": 120 }
-    ]
+    "lme": {
+      "modelRef": "DR400-120-AV30"
+    },
+    "vitesses": {
+      "modelRef": "DR400-120"
+    }
   }
 ]

@@ -10,6 +10,12 @@
         "/public/avions.json",
       ],
       "url": "./src/app/models/avion.schema.json"
+    },
+    {
+      "fileMatch": [
+        "/public/models.json",
+      ],
+      "url": "./src/app/models/models.schema.json"
     }
   ]
 }

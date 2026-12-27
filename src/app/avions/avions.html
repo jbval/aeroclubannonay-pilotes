@@ -1,6 +1,6 @@
-<h2><a class="link" [routerLink]="'../'">Retour</a>Avions</h2>
 @if(avionsIsLoading()){ Loading!! }@else {
 <div class="avion links">
+  <a [routerLink]="'../'">⌂ Accueil</a>
   @for (avion of avions(); track avion.nom) {
 
   <a (click)="selectAvion(avion)"> {{avion.nom}} </a>

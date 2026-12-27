@@ -16,8 +16,12 @@
   font-size: 0.95rem;
   background-color: #ffffff;
   caption {
-    background: #eeee00;
+    /* background: #eeee00;
+    font-size: 1.3em; */
+        background: #1b4470;
+    color: #fff;
     font-size: 1.3em;
+    border-bottom: 2px solid yellow;
   }
   /* En-tête */
   thead {

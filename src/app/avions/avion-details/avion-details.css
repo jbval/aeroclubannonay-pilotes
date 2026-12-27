@@ -1,3 +1,23 @@
 :host {
   display: block;
 }
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  > * {
+    flex: 1 1;
+  }
+  a {
+    text-decoration: none;
+    background-color: #1b4470;
+    color: #fff;
+    text-align: center;
+    padding: 1em;
+    border: 1px solid;
+    font-size: 2em;
+    &.is-active {
+      background-color: #1e293b;
+    }
+  }
+}

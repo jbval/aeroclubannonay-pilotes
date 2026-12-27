@@ -1,10 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { AvionsStore } from '../../state/avions.state';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterOutlet, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-avion-details',
-  imports: [RouterLink],
+  imports: [RouterLink, RouterOutlet, RouterLinkActive],
   templateUrl: './avion-details.html',
   styleUrl: './avion-details.css',
 })

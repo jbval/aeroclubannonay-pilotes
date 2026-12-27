@@ -5,7 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-avion-detail-lme',
-  imports: [SwipeNavigationDirective, RouterLink],
+  imports: [SwipeNavigationDirective],
   templateUrl: './avion-detail-lme.html',
   styleUrl: './avion-detail-lme.css',
 })

@@ -1,0 +1,345 @@
+{
+  "lme": [
+    {
+      "ref": "DR400-120-AV30",
+      "items": [
+        {
+          "nom": "Anémomètre",
+          "count": 3,
+          "minRequis": 1
+        },
+        {
+          "nom": "Horizon Artificiel électronique AV30",
+          "count": 1,
+          "minRequis": 0
+        },
+        {
+          "nom": "Altimètre",
+          "count": 3,
+          "minRequis": 1
+        },
+        {
+          "nom": "Indicateur de virage",
+          "count": 1,
+          "minRequis": 0
+        },
+        {
+          "nom": "Indicateur de dérapage (bille)",
+          "count": 3,
+          "minRequis": 1
+        },
+        {
+          "nom": "Conservateur de cap électronique AV30",
+          "count": 2,
+          "minRequis": 0
+        },
+        {
+          "nom": "Variomètre",
+          "count": 1,
+          "minRequis": 0
+        },
+        {
+          "nom": "Compas magnétique",
+          "count": 1,
+          "minRequis": 1
+        }
+      ],
+      "pdfName": "DR400-120.AV30.LME.pdf"
+    }
+  ],
+  "checkLists": [
+    {
+      "ref": "DR400-120.AV30",
+      "pdfName": "DR400-120.AV30.CheckList.pdf",
+      "checkLists": [
+        {
+          "nom": "Avant Mise en route",
+          "items": [
+            {
+              "nom": "Visite prévol",
+              "valeur": "Effectué"
+            },
+            {
+              "nom": "Doc&horamètre",
+              "valeur": "A bord et controllé"
+            },
+            {
+              "nom": "Flammes",
+              "valeur": "A bord"
+            },
+            {
+              "nom": "Frein de parc",
+              "valeur": "Serré"
+            },
+            {
+              "nom": "Siège",
+              "valeur": "Réglés/verouillés"
+            },
+            {
+              "nom": "Robinet essence",
+              "valeur": "Ouvert"
+            },
+            {
+              "nom": "Volets",
+              "valeur": "Rentrés"
+            },
+            {
+              "nom": "Anti-collision",
+              "valeur": "ON"
+            }
+          ]
+        },
+        {
+          "nom": "Après Mise en route",
+          "items": [
+            {
+              "nom": "Pression huile",
+              "valeur": "dans le vert"
+            },
+            {
+              "nom": "Pompe électrique",
+              "valeur": "Off"
+            },
+            {
+              "nom": "Alternateur",
+              "valeur": "ON & Charge"
+            },
+            {
+              "nom": "Altimètre",
+              "valeur": "QNH"
+            },
+            {
+              "nom": "Radio/Nav/IFF/GPS",
+              "valeur": "On"
+            }
+          ]
+        },
+        {
+          "nom": "Avant Décollage",
+          "items": [
+            {
+              "nom": "Atterrisseur",
+              "valeur": "Frein , Personne derrière "
+            },
+            {
+              "nom": "Commandes",
+              "valeur": "Libres, Bon sens "
+            },
+            {
+              "nom": "Contacts",
+              "valeur": "Essais moteur réalisés, 1+2 "
+            },
+            {
+              "nom": "Contacts",
+              "valeur": "Batterie, Alternateur "
+            },
+            {
+              "nom": "Carburation",
+              "valeur": "Poussé Froid, plein riche "
+            },
+            {
+              "nom": "Huile",
+              "valeur": "Préssion, Temperature "
+            },
+            {
+              "nom": "Hélice",
+              "valeur": "Sans objet "
+            },
+            {
+              "nom": "Essence",
+              "valeur": "Ouverte, Pompe marche + Autonomie "
+            },
+            {
+              "nom": "Volets",
+              "valeur": "1er cran"
+            },
+            {
+              "nom": "Verrière",
+              "valeur": "Fermée/Verrouillée "
+            },
+            {
+              "nom": "Ceintures",
+              "valeur": "Attachées"
+            },
+            {
+              "nom": "Electricité",
+              "valeur": "Charge alternateur "
+            },
+            {
+              "nom": "Extérieur",
+              "valeur": "Sécurité finale"
+            },
+            {
+              "nom": "Réglage",
+              "valeur": "Trim/Alti/Gyro "
+            }
+          ]
+        },
+        {
+          "nom": "Alignement",
+          "items": [
+            {
+              "nom": "Compas",
+              "valeur": "Check QFU"
+            },
+            {
+              "nom": "Gyrocompas",
+              "valeur": "Check QFU"
+            },
+            {
+              "nom": "Pompe électrique",
+              "valeur": "ON"
+            },
+            {
+              "nom": "Transpondeur IFF",
+              "valeur": "7000 ALT"
+            }
+          ]
+        },
+        {
+          "nom": "Après Décollage (300Ft/Sol)",
+          "items": [
+            {
+              "nom": "Volets",
+              "valeur": "Rentrés"
+            },
+            {
+              "nom": "Pompe électrique",
+              "valeur": "Off"
+            },
+            {
+              "nom": "Phares",
+              "valeur": "Off"
+            }
+          ]
+        },
+        {
+          "nom": "Approche Vent Arrière",
+          "items": [
+            {
+              "nom": "Altimètre",
+              "valeur": "QNH"
+            },
+            {
+              "nom": "Réchauffage Carbu",
+              "valeur": "Tiré Chaud"
+            },
+            {
+              "nom": "Mixture",
+              "valeur": "Plein riche"
+            },
+            {
+              "nom": "Pompe",
+              "valeur": "On"
+            },
+            {
+              "nom": "Réservoir",
+              "valeur": "le + plein"
+            },
+            {
+              "nom": "Volets",
+              "valeur": "1er cran"
+            }
+          ]
+        },
+        {
+          "nom": "Finale",
+          "items": [
+            {
+              "nom": "Volets",
+              "valeur": "2ème cran"
+            },
+            {
+              "nom": "Vitesse",
+              "valeur": "Annoncée"
+            },
+            {
+              "nom": "Pied au plancher",
+              "valeur": ""
+            }
+          ]
+        },
+        {
+          "nom": "Piste dégagée",
+          "items": [
+            {
+              "nom": "Volets",
+              "valeur": "Rentrés"
+            },
+            {
+              "nom": "Pompe électrique",
+              "valeur": "Off"
+            },
+            {
+              "nom": "Réchauffage Carbu",
+              "valeur": "poussée Froid"
+            }
+          ]
+        },
+        {
+          "nom": "Parking",
+          "items": [
+            {
+              "nom": "Frein de parc",
+              "valeur": "Serré"
+            },
+            {
+              "nom": "Phares",
+              "valeur": "Off"
+            },
+            {
+              "nom": "Radio,Rnav,IFF,GPS",
+              "valeur": "Quitté, Off"
+            },
+            {
+              "nom": "Essai Coupure",
+              "valeur": "Effectué"
+            },
+            {
+              "nom": "Mixture",
+              "valeur": "Plein Pauvre"
+            },
+            {
+              "nom": "Magnétos",
+              "valeur": "Off, Clé retirée"
+            },
+            {
+              "nom": "Batterie",
+              "valeur": "Off"
+            },
+            {
+              "nom": "Documentation",
+              "valeur": "Remplie"
+            },
+            {
+              "nom": "Volets",
+              "valeur": "2nd cran"
+            },
+            {
+              "nom": "Flammes",
+              "valeur": "En place"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "vitesses": [
+    {
+      "ref": "DR400-120",
+      "vitesses": [
+        { "label": "Vi Rotation", "vitesse": 100 },
+        { "label": "Vi Montée Normale", "vitesse": 145 },
+        { "label": "Montée Pente Max 1 cran", "vitesse": 130 },
+        { "label": "Montée Pente Max Lisse", "vitesse": 135 },
+        { "label": "Montée VZ Max 1 cran", "vitesse": 140 },
+        { "label": "Montée VZ Max Lisse", "vitesse": 145 },
+        { "label": "Vi croisière", "vitesse": 192 },
+        { "label": "Vi attente", "vitesse": 150 },
+        { "label": "Vi approche (VW Arrière)", "vitesse": 150 },
+        { "label": "Vi finale 1 cran", "vitesse": 130 },
+        { "label": "Vi attero", "vitesse": 120 }
+      ]
+    }
+  ]
+}

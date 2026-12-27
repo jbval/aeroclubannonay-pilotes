@@ -24,15 +24,16 @@ export const routes: Routes = [
         loadComponent: () => import('./avions/avions').then((c) => c.Avions),
       },
       {
-        path: 'avion-details',
-
+        path: 'avion-details/:avionId',
+        loadComponent: () =>
+          import('./avions/avion-details/avion-details').then(
+            (c) => c.AvionDetails,
+          ),
         children: [
           {
             path: '',
-            loadComponent: () =>
-              import('./avions/avion-details/avion-details').then(
-                (c) => c.AvionDetails,
-              ),
+            pathMatch:'full',
+            redirectTo: 'vitesses',
           },
           {
             path: 'vitesses',

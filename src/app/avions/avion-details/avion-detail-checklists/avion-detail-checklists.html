@@ -1,24 +1,38 @@
-<h2><a class="link" [routerLink]="'../'">Retour</a>{{avion()?.nom}} - Checklist</h2>
-@for (checklist of avion()?.checklists ; track checklist.nom) {
+@let avionValue=avion();
 
-<div class="table-wrapper">
-  <table class="clean-table">
-    <caption>
-      {{checklist.nom}}
-    </caption>
-    <thead>
-      <th>Element</th>
-      <th>Attendu</th>
-    </thead>
-    <tbody>
-      @for (checklistItem of checklist.items; track checklistItem.nom) {
-      <tr>
-        <td>{{checklistItem.nom}}</td>
-        <td>{{checklistItem.valeur}}</td>
-      </tr>
+<div class="check-lists">
+  @for (checklist of avionValue?.checklists.items ; track checklist.nom) {
 
-      }
-    </tbody>
-  </table>
+  <div class="table-wrapper">
+    <table class="clean-table">
+      <caption>
+        {{checklist.nom}}
+      </caption>
+      <thead>
+        <th></th>
+        <th>Element</th>
+        <th>Attendu</th>
+      </thead>
+      <tbody>
+        @for (checklistItem of checklist.items; track checklistItem.nom) {
+        <tr>
+          <td><input type="checkbox"/></td>
+          <td>{{checklistItem.nom}}</td>
+          <td>{{checklistItem.valeur}}</td>
+        </tr>
+
+        }
+      </tbody>
+    </table>
+  </div>
+  }
 </div>
+@if(avionValue?.checklists.pdfName){
+
+<h3>
+  <img class="icon" src="/icons/pdf.svg" />
+  <a href="/pdf/{{avionValue?.checklists.pdfName}}"
+    >Télécharger au format Pdf</a
+  >
+</h3>
 }

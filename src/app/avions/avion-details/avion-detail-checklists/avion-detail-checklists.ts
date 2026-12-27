@@ -4,7 +4,6 @@ import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-avion-detail-checklists',
-  imports: [RouterLink],
   templateUrl: './avion-detail-checklists.html',
   styleUrl: './avion-detail-checklists.css',
 })
