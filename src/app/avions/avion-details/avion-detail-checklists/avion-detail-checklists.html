@@ -1,4 +1,4 @@
-@let avionValue=avion();
+@let avionValue = avion();
 
 <div class="check-lists">
   @for (checklist of avionValue?.checklists.items ; track checklist.nom) {
@@ -16,7 +16,7 @@
       <tbody>
         @for (checklistItem of checklist.items; track checklistItem.nom) {
         <tr>
-          <td><input type="checkbox"/></td>
+          <td><input type="checkbox" /></td>
           <td>{{checklistItem.nom}}</td>
           <td>{{checklistItem.valeur}}</td>
         </tr>
@@ -31,8 +31,6 @@
 
 <h3>
   <img class="icon" src="icons/pdf.svg" />
-  <a href="pdf/{{avionValue?.checklists.pdfName}}"
-    >Télécharger au format Pdf</a
-  >
+  <a href="pdf/{{avionValue?.checklists.pdfName}}">Télécharger au format Pdf</a>
 </h3>
 }

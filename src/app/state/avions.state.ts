@@ -99,9 +99,8 @@ export const AvionsStore = signalStore(
       pipe(
         tap(() => patchState(store, { isLoading: true, error: null })),
         switchMap(() => {
-          const avionsUrl = new URL('avions.json', document.baseURI).href;
-          const modelsUrl = new URL('models.json', document.baseURI).href;
-
+          const avionsUrl = '/app-pilotes/avions.json';
+          const modelsUrl = '/app-pilotes/models.json';
           return forkJoin({
             avions: http.get<AvionsModel>(avionsUrl),
             models: http.get<AvionModel>(modelsUrl),

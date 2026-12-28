@@ -1,3 +1,13 @@
+<IfModule mod_env.c>
+  SetEnv no-gzip 1
+  SetEnv no-brotli 1
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header unset ETag
+</IfModule>
+FileETag None
+
 DirectorySlash On
 DirectoryIndex index.html
 Options -Indexes -MultiViews
@@ -21,7 +31,7 @@ Options -Indexes -MultiViews
   RewriteRule ^ index.html [L]
 </IfModule>
 
-<FilesMatch "(index\.html|ngsw\.json|ngsw-worker\.js|manifest\.webmanifest)$">
+<FilesMatch "\.(html|json|webmanifest)$|^ngsw-worker\.js$">
   <IfModule mod_headers.c>
     Header set Cache-Control "no-cache, no-store, must-revalidate"
     Header set Pragma "no-cache"

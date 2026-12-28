@@ -23,6 +23,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withViewTransitions()),
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),
+      scope:'/app-pilotes/',
       registrationStrategy: 'registerImmediately',
     }),
     provideHttpClient(),
