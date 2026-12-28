@@ -1,9 +1,8 @@
-import { computed, effect, inject } from '@angular/core';
-import { httpResource } from '@angular/common/http';
+import { computed, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import {
   signalStore,
   withState,
-  withProps,
   withMethods,
   withHooks,
   patchState,
@@ -14,32 +13,37 @@ import { Avions as AvionsModel } from '../models/avion';
 import { AvionModel } from '../models/models';
 import { getRouterSelectors } from '@ngrx/router-store';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { pipe, switchMap } from 'rxjs';
+import { catchError, EMPTY, forkJoin, pipe, retry, switchMap, tap } from 'rxjs';
 
 const { selectRouteParam } = getRouterSelectors();
-const initialState = {
+interface AvionsState {
+  avions: AvionsModel;
+  models: AvionModel | null;
+  isLoading: boolean;
+  error: unknown | null;
+  selectedAvionId: string | null;
+}
+
+const initialState: AvionsState = {
   selectedAvionId: null as string | null,
+  avions: [],
+  models: null,
+  isLoading: false,
+  error: null,
 };
 export const AvionsStore = signalStore(
   { providedIn: 'root' },
   withState(initialState),
-  withProps(() => ({
-    // Le httpResource est porté directement par le store
-    _avionsResource: httpResource<AvionsModel>(() => 'avions.json', {
-      defaultValue: [],
-    }),
-    _modelsResource: httpResource<AvionModel>(() => 'models.json'),
-  })),
   withComputed((store) => ({
-    avions: computed(() => store._avionsResource.value()),
-    avionsIsLoading: computed(() => store._avionsResource.isLoading()),
-    avionsError: computed(() => store._avionsResource.error()),
-    avionsModels: computed(() => store._modelsResource.value()),
-    avionsModelsIsLoading: computed(() => store._modelsResource.isLoading()),
-    avionsModelsError: computed(() => store._modelsResource.error()),
+    avions: computed(() => store.avions()),
+    avionsIsLoading: computed(() => store.isLoading()),
+    avionsError: computed(() => store.error()),
+    avionsModels: computed(() => store.models()),
+    avionsModelsIsLoading: computed(() => store.isLoading()),
+    avionsModelsError: computed(() => store.error()),
     avionsFilled: computed(() => {
-      const avions = store._avionsResource.value();
-      const models = store._modelsResource.value();
+      const avions = store.avions();
+      const models = store.models();
       if (!avions?.length || !models) {
         return [];
       }
@@ -90,44 +94,56 @@ export const AvionsStore = signalStore(
         .find((a) => a.nom === store.selectedAvionId());
     }),
   })),
-  withMethods((store) => ({
-    selectAvionId: rxMethod<string | undefined>(
+  withMethods((store, http = inject(HttpClient)) => {
+    const loadData = rxMethod<void>(
       pipe(
-        switchMap((avionId) => {
-          if (!avionId) {
-            return [];
-          }
-          patchState(store, {
-            selectedAvionId: avionId,
-          });
-          return [];
+        tap(() => patchState(store, { isLoading: true, error: null })),
+        switchMap(() => {
+          const avionsUrl = new URL('avions.json', document.baseURI).href;
+          const modelsUrl = new URL('models.json', document.baseURI).href;
+
+          return forkJoin({
+            avions: http.get<AvionsModel>(avionsUrl),
+            models: http.get<AvionModel>(modelsUrl),
+          }).pipe(
+            retry({ count: 3, delay: 300 }),
+            tap(({ avions, models }) => {
+              patchState(store, {
+                avions,
+                models,
+                isLoading: false,
+                error: null,
+              });
+            }),
+            catchError((err) => {
+              patchState(store, { isLoading: false, error: err });
+              return EMPTY;
+            }),
+          );
         }),
       ),
-    ),
-    reload() {
-      store._avionsResource.reload();
-      store._modelsResource.reload();
-    },
-  })),
+    );
+
+    return {
+      loadData,
+      reload() {
+        loadData();
+      },
+      selectAvionId: rxMethod<string | undefined>(
+        pipe(
+          tap((avionId) => {
+            if (avionId) {
+              patchState(store, { selectedAvionId: avionId });
+            }
+          }),
+        ),
+      ),
+    };
+  }),
   withHooks((store, ngrxStore = inject(Store)) => ({
     onInit() {
+      store.loadData();
       store.selectAvionId(ngrxStore.select(selectRouteParam('avionId')));
-      effect(() => {
-        const error = store._modelsResource.error();
-        if (error) {
-          setTimeout(() => store._modelsResource.reload(), 300);
-        }
-        const errorAvion = store._avionsResource.error();
-        if (errorAvion) {
-          setTimeout(() => store._avionsResource.reload(), 300);
-        }
-      });
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.addEventListener('controllerchange', () => {
-          store._avionsResource.reload();
-          store._modelsResource.reload();
-        });
-      }
     },
   })),
 );
