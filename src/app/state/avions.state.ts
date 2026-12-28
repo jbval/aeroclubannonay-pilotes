@@ -1,4 +1,4 @@
-import { computed, inject } from '@angular/core';
+import { computed, effect, inject } from '@angular/core';
 import { httpResource } from '@angular/common/http';
 import {
   signalStore,
@@ -10,7 +10,7 @@ import {
   withComputed,
 } from '@ngrx/signals';
 import { Store } from '@ngrx/store';
-import { Avion, Avions as AvionsModel } from '../models/avion';
+import { Avions as AvionsModel } from '../models/avion';
 import { AvionModel } from '../models/models';
 import { getRouterSelectors } from '@ngrx/router-store';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
@@ -40,57 +40,44 @@ export const AvionsStore = signalStore(
     avionsFilled: computed(() => {
       const avions = store._avionsResource.value();
       const models = store._modelsResource.value();
-      if (!models) {
-        return avions;
+      if (!avions?.length || !models) {
+        return [];
       }
-      const avionsFilled: Avion[] = [];
-      for (let avion of avions) {
-        let updatedAvion = {
-          ...avion,
-        };
+      return avions.map((avion) => {
         const matchingLME = models.lme.find(
           (l) => l.ref === avion.lme.modelRef,
         );
-        if (matchingLME) {
-          updatedAvion = {
-            ...updatedAvion,
-            lme: {
-              ...updatedAvion.lme,
-              items: matchingLME.items,
-              pdfName: matchingLME.pdfName ?? avion.lme.pdfName,
-            },
-          };
-        }
-
         const matchingChecklist = models.checkLists.find(
           (c) => c.ref === avion.checklists.modelRef,
         );
-        if (matchingChecklist) {
-          updatedAvion = {
-            ...updatedAvion,
-            checklists: {
-              ...avion.checklists,
-              items: matchingChecklist.checkLists,
-              pdfName: matchingChecklist.pdfName,
-            },
-          };
-        }
         const matchingSpeeds = models.vitesses.find(
           (v) => v.ref === avion.vitesses.modelRef,
         );
-        if (matchingSpeeds) {
-          updatedAvion = {
-            ...updatedAvion,
-            vitesses: {
-              ...avion.vitesses,
-              vitesses: matchingSpeeds.vitesses,
-            },
-          };
-        }
 
-        avionsFilled.push(updatedAvion);
-      }
-      return avionsFilled;
+        return {
+          ...avion,
+          lme: matchingLME
+            ? {
+                ...avion.lme,
+                items: matchingLME.items,
+                pdfName: matchingLME.pdfName ?? avion.lme.pdfName,
+              }
+            : avion.lme,
+          checklists: matchingChecklist
+            ? {
+                ...avion.checklists,
+                items: matchingChecklist.checkLists,
+                pdfName: matchingChecklist.pdfName,
+              }
+            : avion.checklists,
+          vitesses: matchingSpeeds
+            ? {
+                ...avion.vitesses,
+                vitesses: matchingSpeeds.vitesses,
+              }
+            : avion.vitesses,
+        };
+      });
     }),
   })),
   withComputed((store) => ({
@@ -125,6 +112,22 @@ export const AvionsStore = signalStore(
   withHooks((store, ngrxStore = inject(Store)) => ({
     onInit() {
       store.selectAvionId(ngrxStore.select(selectRouteParam('avionId')));
+      effect(() => {
+        const error = store._modelsResource.error();
+        if (error) {
+          setTimeout(() => store._modelsResource.reload(), 300);
+        }
+        const errorAvion = store._avionsResource.error();
+        if (errorAvion) {
+          setTimeout(() => store._avionsResource.reload(), 300);
+        }
+      });
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          store._avionsResource.reload();
+          store._modelsResource.reload();
+        });
+      }
     },
   })),
 );

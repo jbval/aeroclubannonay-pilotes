@@ -7,6 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "prod": "ng build --configuration=production --base-href /app-pilotes/",
     "schema:avion": "ts-json-schema-generator --path src/app/models/avion.ts --type Avions --no-type-check --tsconfig tsconfig.app.json -o src/app/models/avion.schema.json",
     "schema:model": "ts-json-schema-generator --path src/app/models/models.ts --type AvionModel --no-type-check --tsconfig tsconfig.app.json -o src/app/models/models.schema.json"
   },

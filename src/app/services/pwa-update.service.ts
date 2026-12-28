@@ -9,13 +9,12 @@ import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   filter,
-  first,
   switchMap,
   interval,
-  concat,
   fromEvent,
   merge,
   tap,
+  timer,
 } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
@@ -54,19 +53,15 @@ export class PwaUpdateService {
       )
       .subscribe();
 
-    // 3. Déclencheurs intelligents de vérification
-    const appIsStable$ = this.appRef.isStable.pipe(
-      first((isStable) => isStable),
-    );
+    // 3. Vérification dès 2 secondes après le lancement (sans bloquer sur isStable),
+    // puis toutes les 6 heures, au retour sur l'app, ou au retour du réseau
+    const initialCheck$ = timer(2000);
     const everySixHours$ = interval(6 * 60 * 60 * 1000);
-
-    // Vérifie au retour sur l'onglet/app mobile OU au retour de la connexion internet
     const onAppFocus$ = fromEvent(document, 'visibilitychange').pipe(
       filter(() => document.visibilityState === 'visible'),
     );
     const onNetworkOnline$ = fromEvent(window, 'online');
-
-    merge(concat(appIsStable$, everySixHours$), onAppFocus$, onNetworkOnline$)
+    merge(initialCheck$, everySixHours$, onAppFocus$, onNetworkOnline$)
       .pipe(
         // Évite le crash silencieux si checkForUpdate() échoue (ex: mode avion)
         switchMap(() => this.swUpdate.checkForUpdate().catch(() => false)),
