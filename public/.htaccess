@@ -1,15 +1,24 @@
+DirectorySlash On
+DirectoryIndex index.html
+Options -Indexes -MultiViews
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /app-pilotes/
 
-  # Ne rien faire si la requête demande déjà index.html
+  # 1. Ne rien faire si la requête demande déjà index.html
   RewriteRule ^index\.html$ - [END]
 
-  # Si c'est un fichier avec extension (.js, .css, .json, .png...) qui n'existe plus,
-  # laisser Apache renvoyer une vraie erreur 404 (et surtout pas index.html !)
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_URI} !\.(js|css|json|svg|png|jpg|jpeg|webp|ico|woff2?|ttf|pdf|webmanifest)$ [NC]
-  RewriteRule ^ index.html [END]
+  # 2. Si le fichier physique existe sur le serveur, le servir directement
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [END]
+
+  # 3. Si c'est un ancien fichier JS ou CSS supprimé, renvoyer une vraie 404 (et pas index.html)
+  RewriteRule \.(js|css)$ - [R=404,L]
+
+  # 4. Pour toutes les autres routes (ex: /app-pilotes/avion/DR.400), renvoyer index.html
+  RewriteRule ^ index.html [L]
 </IfModule>
 
 <FilesMatch "(index\.html|ngsw\.json|ngsw-worker\.js|manifest\.webmanifest)$">
