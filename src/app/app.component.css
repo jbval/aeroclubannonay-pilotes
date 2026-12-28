@@ -1,7 +1,6 @@
 @import './styles/colors.css';
 :host {
   display: block;
-  height: 100%;
 }
 header {
   background-color: var(--primary-background-color);
@@ -31,9 +30,14 @@ header {
   color: var(--primary-color);
   padding: 1em;
 
-  .close{
-    position:absolute;
+  .close {
+    position: absolute;
     top: 0;
     right: 0;
   }
+}
+footer {
+  margin-top:1em;
+  text-align: right;
+  font-size: 0.8em;
 }
